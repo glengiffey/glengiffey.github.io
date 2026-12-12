@@ -42,9 +42,10 @@ that counts as large text. Shrinking that line drops it below the threshold.
 
 `.github/workflows/links.yml` checks the links in every page and in this README
 on each pull request, on the first of each month and on demand, so a moved or
-deleted external page shows up as a failed run. GitHub pauses the monthly run
-after 60 days with no activity in the repository; any commit restarts it. Dependabot (`.github/dependabot.yml`) opens a monthly PR when the pinned
-action versions fall behind.
+deleted external page shows up as a failed run. GitHub disables the monthly run
+after 60 days with no activity in the repository; turn it back on from the
+Actions tab. Dependabot (`.github/dependabot.yml`) opens a monthly PR when the
+pinned action versions fall behind.
 
 ## Running locally
 
