@@ -1,5 +1,6 @@
-# Checks every link on the site: on each pull request, on the first of every
-# month (external pages move without telling anyone), and on demand.
+# Checks the links in every page and in README.md: on each pull request, on
+# the first of every month (external pages move without telling anyone), and
+# on demand.
 name: Check links
 
 on:
@@ -16,12 +17,15 @@ jobs:
     runs-on: ubuntu-latest
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       # LinkedIn answers automated requests with a 999 whatever the page, and
       # the README's localhost link only exists on your own machine.
       - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
           args: >-
             --no-progress
+            --max-retries 3
             --exclude 'linkedin\.com'
             --exclude 'localhost'
             '*.html' '*.md'
