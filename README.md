@@ -22,6 +22,8 @@ dependencies: what is in the repository is what is served.
 - `glMatrix-0.9.5.min.js` - matrix and vector math.
 - `teapot.json` - teapot mesh, `brick.png` - surface texture,
   `pos*.jpg` / `neg*.jpg` - the six 1024x1024 cube map faces.
+- `.nojekyll` - tells GitHub Pages to serve the files as they are rather than
+  run them through Jekyll first.
 - `favicon.svg` - tab icon. `image/og.png` - the 1200x630 card used for link
   previews, referenced by the Open Graph tags on every page.
 
@@ -32,14 +34,18 @@ property on `:root`, with a `prefers-color-scheme: dark` block that redeclares
 the values and never the rules, so the two themes cannot drift apart. Adding a
 colour means adding a token, not a rule.
 
-Two things in there are easy to break by accident:
+One thing in there is easy to break by accident: IonQ's brand orange is used
+unaltered, which only clears WCAG AA because the employer line is set at a size
+that counts as large text. Shrinking that line drops it below the threshold.
 
-- The `pre` scroll shadows fade to the block's own surface colour, not the page
-  background, and interpolate to a zero-alpha copy of it rather than to
-  `transparent`. Both details matter; the comment above the rule explains why.
-- IonQ's brand orange is used unaltered, which only clears WCAG AA because the
-  employer line is set at a size that counts as large text. Shrinking that line
-  drops it below the threshold.
+## Checks
+
+`.github/workflows/links.yml` checks the links in every page and in this README
+on each pull request, on the first of each month and on demand, so a moved or
+deleted external page shows up as a failed run. GitHub disables the monthly run
+after 60 days with no activity in the repository; turn it back on from the
+Actions tab. Dependabot (`.github/dependabot.yml`) opens a monthly PR when the
+pinned action versions fall behind.
 
 ## Running locally
 
