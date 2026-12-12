@@ -20,13 +20,13 @@ jobs:
         with:
           persist-credentials: false
       # LinkedIn answers automated requests with a 999 whatever the page, and
-      # the README's localhost link only exists on your own machine.
+      # the README's localhost link only exists on your own machine. lychee
+      # already retries each failed request three times by default.
       - uses: lycheeverse/lychee-action@e7477775783ea5526144ba13e8db5eec57747ce8 # v2.9.0
         with:
           args: >-
             --no-progress
-            --max-retries 3
             --exclude 'linkedin\.com'
-            --exclude 'localhost'
+            --exclude-loopback
             '*.html' '*.md'
           fail: true
