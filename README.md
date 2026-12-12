@@ -38,6 +38,13 @@ One thing in there is easy to break by accident: IonQ's brand orange is used
 unaltered, which only clears WCAG AA because the employer line is set at a size
 that counts as large text. Shrinking that line drops it below the threshold.
 
+## Checks
+
+`.github/workflows/links.yml` checks every link on each pull request and on the
+first of each month, so a moved or deleted external page shows up as a failed
+run. Dependabot (`.github/dependabot.yml`) opens a monthly PR when the pinned
+action versions fall behind.
+
 ## Running locally
 
 The teapot demo fetches `teapot.json` over XHR, so it needs to be served over

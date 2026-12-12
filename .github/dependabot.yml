@@ -1,0 +1,8 @@
+# Keeps the pinned action versions in .github/workflows current. CODEOWNERS
+# still routes every Dependabot PR to Glen for review.
+version: 2
+updates:
+  - package-ecosystem: github-actions
+    directory: /
+    schedule:
+      interval: monthly
